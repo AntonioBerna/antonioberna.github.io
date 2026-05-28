@@ -37,6 +37,13 @@ ncu -u
 npm install
 ```
 
+## 🚀 Trigger GitHub Actions without changes
+
+```bash
+git commit --allow-empty -m "Trigger GitHub Actions"
+git push origin main
+```
+
 ## 🔧 Dependency Management
 
 - Icons:

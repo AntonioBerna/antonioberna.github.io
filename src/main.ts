@@ -4,6 +4,7 @@ import { initSkills } from './modules/skills';
 import { initQualification } from './modules/qualification';
 import { initServices } from './modules/services';
 import { initContact } from './modules/contact';
+import { initMotion } from './modules/motion';
 
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) {
@@ -18,4 +19,5 @@ initSkills();
 initQualification();
 initServices();
 initContact();
+initMotion();
 

@@ -384,59 +384,72 @@
         </div>
         <div class="qualification__sections">
           <div class="qualification__content qualification__active" data-content id="education">
-            <div class="qualification__data">
-              <div>
+            <article class="qualification__item">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+                <span class="qualification__line"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">Technical High School Diploma in Electronics</h3>
                 <span class="qualification__subtitle">I.I.S. Enzo Ferrari</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> 2016 - 2021</div>
               </div>
-              <div><span class="qualification__rounder"></span><span class="qualification__line"></span></div>
-            </div>
-            <div class="qualification__data">
-              <div></div>
-              <div><span class="qualification__rounder"></span><span class="qualification__line"></span></div>
-              <div>
+            </article>
+            <article class="qualification__item">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+                <span class="qualification__line"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">B.Sc. in Computer Engineering</h3>
                 <span class="qualification__subtitle">University of Rome Tor Vergata</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> 2021 - 2024</div>
               </div>
-            </div>
-            <div class="qualification__data">
-              <div>
+            </article>
+            <article class="qualification__item qualification__item--last">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">M.Sc. in ...</h3>
                 <span class="qualification__subtitle">University choice in process...</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> ...</div>
               </div>
-              <div><span class="qualification__rounder"></span></div>
-            </div>
+            </article>
           </div>
           <div class="qualification__content" data-content id="work">
-            <div class="qualification__data">
-              <div></div>
-              <div><span class="qualification__rounder"></span><span class="qualification__line"></span></div>
-              <div>
+            <article class="qualification__item">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+                <span class="qualification__line"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">...</h3>
                 <span class="qualification__subtitle">...</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> ...</div>
               </div>
-            </div>
-            <div class="qualification__data">
-              <div>
+            </article>
+            <article class="qualification__item">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+                <span class="qualification__line"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">...</h3>
                 <span class="qualification__subtitle">...</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> ...</div>
               </div>
-              <div><span class="qualification__rounder"></span><span class="qualification__line"></span></div>
-            </div>
-            <div class="qualification__data">
-              <div></div>
-              <div><span class="qualification__rounder"></span></div>
-              <div>
+            </article>
+            <article class="qualification__item qualification__item--last">
+              <div class="qualification__rail">
+                <span class="qualification__rounder"></span>
+              </div>
+              <div class="qualification__card">
                 <h3 class="qualification__title">...</h3>
                 <span class="qualification__subtitle">...</span>
                 <div class="qualification__calendar"><i class="uil uil-calendar-alt"></i> ...</div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </div>
@@ -450,10 +463,12 @@
 
         <!-- Service 1 -->
         <div class="services__content">
+          <span class="services__eyebrow">Security</span>
           <i class="uil uil-bug services__icon"></i>
-          <h3 class="services__title">IT Security <br> Consultant</h3>
+          <h3 class="services__title">IT Security Consultant</h3>
+          <p class="services__description">Security reviews for applications, firmware, and hardware with a practical focus on reducing real-world attack surface.</p>
           <span class="button button--flex button--small button--link services__button">
-            View More <i class="uil uil-arrow-right button__icon"></i>
+            Learn more <i class="uil uil-arrow-right button__icon"></i>
           </span>
           <div class="services__modal">
             <div class="services__modal-content">
@@ -470,10 +485,12 @@
 
         <!-- Service 2 -->
         <div class="services__content">
+          <span class="services__eyebrow">Embedded</span>
           <i class="uil uil-processor services__icon"></i>
-          <h3 class="services__title">Embedded <br> Systems</h3>
+          <h3 class="services__title">Embedded Systems</h3>
+          <p class="services__description">Custom firmware, system architecture, and protocol integration for embedded products that need to stay reliable in the field.</p>
           <span class="button button--flex button--small button--link services__button">
-            View More <i class="uil uil-arrow-right button__icon"></i>
+            Learn more <i class="uil uil-arrow-right button__icon"></i>
           </span>
           <div class="services__modal">
             <div class="services__modal-content">
@@ -490,10 +507,12 @@
 
         <!-- Service 3 -->
         <div class="services__content">
+          <span class="services__eyebrow">Electronics</span>
           <i class="uil uil-puzzle-piece services__icon"></i>
-          <h3 class="services__title">Hardware <br> Design</h3>
+          <h3 class="services__title">Hardware Design</h3>
+          <p class="services__description">Analog and digital hardware design from schematic definition to validation, with attention to manufacturability and performance.</p>
           <span class="button button--flex button--small button--link services__button">
-            View More <i class="uil uil-arrow-right button__icon"></i>
+            Learn more <i class="uil uil-arrow-right button__icon"></i>
           </span>
           <div class="services__modal">
             <div class="services__modal-content">
@@ -723,20 +742,26 @@
   <footer class="footer">
     <div class="footer__bg">
       <div class="footer__container container grid">
-        <div>
+        <div class="footer__brand">
           <h1 class="footer__title">Antonio</h1>
           <span class="footer__subtitle">Computer Engineer Student</span>
         </div>
-        <ul class="footer__links">
-          <li><a href="#services" class="footer__link">Services</a></li>
-          <li><a href="#portfolio" class="footer__link">Portfolio</a></li>
-          <li><a href="#contact" class="footer__link">Contacts</a></li>
-        </ul>
-        <div class="footer__socials">
-          <a href="https://github.com/AntonioBerna/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="GitHub"><i class="uil uil-github-alt"></i></a>
-          <a href="https://www.linkedin.com/in/antonio-bernardini-466b63238/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="LinkedIn"><i class="uil uil-linkedin"></i></a>
-          <a href="https://twitter.com/berna_engineer" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Twitter"><i class="ph ph-x-logo"></i></a>
-          <a href="https://youtube.com/c/CleverCode" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="YouTube"><i class="uil uil-youtube"></i></a>
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <span class="footer__heading">Navigate</span>
+          <ul class="footer__links">
+            <li><a href="#services" class="footer__link">Services</a></li>
+            <li><a href="#portfolio" class="footer__link">Portfolio</a></li>
+            <li><a href="#contact" class="footer__link">Contacts</a></li>
+          </ul>
+        </nav>
+        <div class="footer__connect">
+          <span class="footer__heading">Connect</span>
+          <div class="footer__socials">
+            <a href="https://github.com/AntonioBerna/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="GitHub"><i class="uil uil-github-alt"></i></a>
+            <a href="https://www.linkedin.com/in/antonio-bernardini-466b63238/" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="LinkedIn"><i class="uil uil-linkedin"></i></a>
+            <a href="https://twitter.com/berna_engineer" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Twitter"><i class="ph ph-x-logo"></i></a>
+            <a href="https://youtube.com/c/CleverCode" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="YouTube"><i class="uil uil-youtube"></i></a>
+          </div>
         </div>
       </div>
       <p class="footer__copy">&#169; CleverCode. All right reserved</p>
