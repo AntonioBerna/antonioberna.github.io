@@ -3,18 +3,62 @@ export function initNav(): void {
   const navToggle = document.getElementById('nav-toggle') as HTMLElement;
   const navClose = document.getElementById('nav-close') as HTMLElement;
 
-  navToggle?.addEventListener('click', () => {
-    navMenu.classList.add('show-menu');
+  if (!navMenu || !navToggle || !navClose) {
+    return;
+  }
+
+  const setMenuState = (isOpen: boolean): void => {
+    navMenu.classList.toggle('show-menu', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navMenu.setAttribute('aria-hidden', String(!isOpen));
+    document.body.classList.toggle('nav-menu-open', isOpen);
+  };
+
+  navToggle.setAttribute('aria-controls', 'nav-menu');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navMenu.setAttribute('aria-hidden', 'true');
+
+  navToggle.addEventListener('click', () => {
+    setMenuState(true);
   });
 
-  navClose?.addEventListener('click', () => {
-    navMenu.classList.remove('show-menu');
+  navClose.addEventListener('click', () => {
+    setMenuState(false);
   });
 
   document.querySelectorAll<HTMLAnchorElement>('.nav__link').forEach((link) => {
     link.addEventListener('click', () => {
-      navMenu.classList.remove('show-menu');
+      setMenuState(false);
     });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuState(false);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!navMenu.classList.contains('show-menu')) {
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof Node)) {
+      return;
+    }
+
+    if (navMenu.contains(target) || navToggle.contains(target)) {
+      return;
+    }
+
+    setMenuState(false);
+  });
+
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+    if (event.matches) {
+      setMenuState(false);
+    }
   });
 }
 
