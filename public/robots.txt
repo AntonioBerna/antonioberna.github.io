@@ -1,3 +1,19 @@
+# Search crawlers used by search engines and AI answers.
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Meta-WebIndexer
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: DuckAssistBot
+Allow: /
+
+# Anthropic applies robots.txt to user-requested Claude fetches.
+User-agent: Claude-User
+Allow: /
+
+# The site's existing public-access policy applies to other agents.
 User-agent: *
 Allow: /
 

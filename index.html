@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Antonio Bernardini is a Computer Engineering student in Rome building embedded systems, cybersecurity tools, firmware, and hardware projects.">
+  <script>
+    if ((!location.hash || location.hash === '#home') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('home-intro');
+      window.setTimeout(() => document.documentElement.classList.remove('home-intro'), 3000);
+    }
+  </script>
+  <meta name="description" content="Antonio Bernardini is a Computer Engineering student in Rome, Italy. Explore his embedded systems, firmware, hardware design and cybersecurity projects.">
   <meta name="author" content="Antonio Bernardini">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,22 +20,25 @@
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Antonio Bernardini">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Antonio">
+  <meta property="profile:last_name" content="Bernardini">
   <meta property="og:url" content="https://antonioberna.github.io/">
-  <meta property="og:title" content="Antonio Bernardini | Embedded Systems, Cybersecurity & Hardware Portfolio">
-  <meta property="og:description" content="Antonio Bernardini is a Computer Engineering student in Rome building embedded systems, cybersecurity tools, firmware, and hardware projects.">
+  <meta property="og:title" content="Antonio Bernardini | Embedded Systems, Firmware &amp; Cybersecurity">
+  <meta property="og:description" content="Antonio Bernardini is a Computer Engineering student in Rome, Italy. Explore his embedded systems, firmware, hardware design and cybersecurity projects.">
   <meta property="og:image" content="https://antonioberna.github.io/imgs/me.webp">
+  <meta property="og:image:type" content="image/webp">
   <meta property="og:image:alt" content="Portrait of Antonio Bernardini">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="500">
+  <meta property="og:image:height" content="500">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@berna_engineer">
   <meta name="twitter:creator" content="@berna_engineer">
-  <meta name="twitter:title" content="Antonio Bernardini | Embedded Systems, Cybersecurity & Hardware Portfolio">
-  <meta name="twitter:description" content="Antonio Bernardini is a Computer Engineering student in Rome building embedded systems, cybersecurity tools, firmware, and hardware projects.">
+  <meta name="twitter:title" content="Antonio Bernardini | Embedded Systems, Firmware &amp; Cybersecurity">
+  <meta name="twitter:description" content="Antonio Bernardini is a Computer Engineering student in Rome, Italy. Explore his embedded systems, firmware, hardware design and cybersecurity projects.">
   <meta name="twitter:image" content="https://antonioberna.github.io/imgs/me.webp">
   <meta name="twitter:image:alt" content="Portrait of Antonio Bernardini">
 
@@ -51,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 
-  <title>Antonio Bernardini — Student, Instructor, Consultant</title>
+  <title>Antonio Bernardini | Embedded Systems, Firmware &amp; Cybersecurity</title>
 
   <script type="application/ld+json">
   {
@@ -62,9 +73,20 @@
         "@id": "https://antonioberna.github.io/#website",
         "url": "https://antonioberna.github.io/",
         "name": "Antonio Bernardini",
-        "description": "Antonio Bernardini is a Computer Engineering student in Rome building embedded systems, cybersecurity tools, firmware, and hardware projects.",
+        "description": "Antonio Bernardini is a Computer Engineering student in Rome, Italy. Explore his embedded systems, firmware, hardware design and cybersecurity projects.",
         "inLanguage": "en",
         "publisher": { "@id": "https://antonioberna.github.io/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://antonioberna.github.io/#profile",
+        "url": "https://antonioberna.github.io/",
+        "name": "Antonio Bernardini | Embedded Systems, Firmware & Cybersecurity",
+        "description": "Antonio Bernardini is a Computer Engineering student in Rome, Italy. Explore his embedded systems, firmware, hardware design and cybersecurity projects.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "isPartOf": { "@id": "https://antonioberna.github.io/#website" },
+        "mainEntity": { "@id": "https://antonioberna.github.io/#person" }
       },
       {
         "@type": "Person",
@@ -73,13 +95,17 @@
         "url": "https://antonioberna.github.io/",
         "image": "https://antonioberna.github.io/imgs/me.webp",
         "jobTitle": "Computer Engineering Student",
-        "description": "Computer Engineering student specializing in embedded systems, cybersecurity, firmware development, and hardware design.",
+        "description": "Computer Engineering student in Rome working on embedded systems, firmware, hardware design and cybersecurity. Creator of CleverCode, an Italian-language coding and electronics channel.",
+        "homeLocation": {
+          "@type": "City",
+          "name": "Rome",
+          "containedInPlace": { "@type": "Country", "name": "Italy" }
+        },
         "knowsAbout": ["Embedded Systems", "Cybersecurity", "Hardware Design", "Firmware Development", "Python", "C", "C++", "Rust", "IoT", "Linux"],
         "sameAs": [
           "https://github.com/AntonioBerna/",
           "https://www.linkedin.com/in/antonio-bernardini-466b63238/",
-          "https://twitter.com/berna_engineer",
-          "https://youtube.com/c/CleverCode"
+          "https://twitter.com/berna_engineer"
         ]
       }
     ]
@@ -159,7 +185,8 @@
             </a>
           </div>
           <div class="home__img">
-            <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img">
+              <title>Portrait of Antonio Bernardini</title>
               <mask id="mask0" mask-type="alpha">
                 <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
                 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
@@ -171,13 +198,13 @@
                 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
                 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
                 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-                <image class="home__blob-img" x="4" y="18" href="/imgs/me.webp" alt="Antonio Bernardini"/>
+                <image class="home__blob-img" x="4" y="18" href="/imgs/me.webp"/>
               </g>
             </svg>
           </div>
           <div class="home__data">
             <h1 class="home__title">Hi, I'm Antonio</h1>
-            <h3 class="home__subtitle">Computer Engineering Student</h3>
+            <p class="home__subtitle">Computer Engineering Student</p>
             <p class="home__description">I have hands-on experience in software, firmware, hardware design and development, as well as cybersecurity, consistently delivering high-quality solutions with a strong focus on precision and efficiency.</p>
             <a download href="/resume/Antonio_Bernardini_Resume.pdf" class="button button--flex">
               Download CV <i class="uil uil-download-alt button__icon" style="margin-left: 8px;"></i>
@@ -200,7 +227,8 @@
       <span class="section__subtitle">My introduction</span>
       <div class="about__container container grid">
         <div class="about__img">
-          <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img">
+            <title>CleverCode YouTube channel logo</title>
             <mask id="mask1" mask-type="alpha">
               <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
               130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
@@ -212,14 +240,14 @@
               165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
               129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
               -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-              <image class="home__blob-img" x="20" y="4" href="/imgs/clever-code-logo-white.webp" alt="CleverCode YouTube Channel Logo"/>
+              <image class="home__blob-img" x="20" y="4" href="/imgs/clever-code-logo-white.webp"/>
             </g>
           </svg>
         </div>
         <div class="about__data">
-          <p class="about__description">I'm Antonio, a passionate Computer Engineering Student and Electronics Hobbyist. I have experience in software, firmware, hardware design and development, and cybersecurity, always focused on producing high-quality work.</p>
-          <p class="about__description">I'm also the creator of a popular <a class="about__link" href="https://www.youtube.com/c/CleverCode" target="_blank" rel="noopener noreferrer" aria-label="CleverCode YouTube channel for coding tutorials">YouTube channel</a> where I teach coding to thousands of people in Italy, helping them learn and grow in the world of technology.</p>
-          <p class="about__description">Driven by my passion for innovation, I strive to push the boundaries of what's possible, creating solutions that blend creativity with technical expertise.</p>
+          <p class="about__description">I'm Antonio Bernardini, a Computer Engineering student and electronics hobbyist based in Rome, Italy. I work on embedded systems, firmware, hardware design and cybersecurity.</p>
+          <p class="about__description">I created <a class="about__link" href="https://www.youtube.com/c/CleverCode" target="_blank" rel="noopener noreferrer">CleverCode</a> to teach programming and electronics in Italian. The channel includes a series on embedded Rust for ESP32 and a course on Git and GitHub.</p>
+          <p class="about__description">My portfolio includes an <a class="about__link" href="#esp32-spectrum-analyzer">ESP32 spectrum analyzer</a> and a <a class="about__link" href="#spqr">reliable UDP file transfer project</a>, with source code and documentation for both.</p>
           <div class="about__buttons">
             <a href="#contact" class="button button--flex">
               Contacts <i class="uil uil-message button__icon" style="margin-left: 8px;"></i>
@@ -241,20 +269,20 @@
             <div class="skills__header">
               <i class="uil uil-brackets-curly skills__icon"></i>
               <div>
-                <h1 class="skills__title">Software Development</h1>
+                <h3 class="skills__title">Software Development</h3>
                 <span class="skills__subtitle">More than 5 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Python</h3><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__python"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">C</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__c"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">C++</h3><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__cpp"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Rust</h3><span class="skills__number">25%</span></div><div class="skills__bar"><span class="skills__percentage skills__rust"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Flask</h3><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__flask"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">PostgreSQL</h3><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__psql"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">MongoDB</h3><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__mongo"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">CUDA</h3><span class="skills__number">15%</span></div><div class="skills__bar"><span class="skills__percentage skills__cuda"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Python</h4><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__python"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">C</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__c"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">C++</h4><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__cpp"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Rust</h4><span class="skills__number">25%</span></div><div class="skills__bar"><span class="skills__percentage skills__rust"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Flask</h4><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__flask"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">PostgreSQL</h4><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__psql"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">MongoDB</h4><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__mongo"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">CUDA</h4><span class="skills__number">15%</span></div><div class="skills__bar"><span class="skills__percentage skills__cuda"></span></div></div>
             </div>
           </div>
         </div>
@@ -265,19 +293,19 @@
             <div class="skills__header">
               <i class="uil uil-processor skills__icon"></i>
               <div>
-                <h1 class="skills__title">Embedded &amp; Firmware</h1>
+                <h3 class="skills__title">Embedded &amp; Firmware</h3>
                 <span class="skills__subtitle">More than 5 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Arduino</h3><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__arduino"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Raspberry Pi</h3><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__raspberry"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">ESP32</h3><span class="skills__number">50%</span></div><div class="skills__bar"><span class="skills__percentage skills__esp"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">STM32</h3><span class="skills__number">10%</span></div><div class="skills__bar"><span class="skills__percentage skills__stm"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Assembly</h3><span class="skills__number">25%</span></div><div class="skills__bar"><span class="skills__percentage skills__asm"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">PlatformIO</h3><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__pio"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">LVGL</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__lvgl"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Arduino</h4><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__arduino"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Raspberry Pi</h4><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__raspberry"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">ESP32</h4><span class="skills__number">50%</span></div><div class="skills__bar"><span class="skills__percentage skills__esp"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">STM32</h4><span class="skills__number">10%</span></div><div class="skills__bar"><span class="skills__percentage skills__stm"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Assembly</h4><span class="skills__number">25%</span></div><div class="skills__bar"><span class="skills__percentage skills__asm"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">PlatformIO</h4><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__pio"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">LVGL</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__lvgl"></span></div></div>
             </div>
           </div>
         </div>
@@ -288,15 +316,15 @@
             <div class="skills__header">
               <i class="uil uil-puzzle-piece skills__icon"></i>
               <div>
-                <h1 class="skills__title">Hardware Design</h1>
+                <h3 class="skills__title">Hardware Design</h3>
                 <span class="skills__subtitle">More than 2 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">KiCAD</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__kicad"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Digital</h3><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__digital"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">EasyEDA</h3><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__easyeda"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">KiCAD</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__kicad"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Digital</h4><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__digital"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">EasyEDA</h4><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__easyeda"></span></div></div>
             </div>
           </div>
         </div>
@@ -307,18 +335,18 @@
             <div class="skills__header">
               <i class="uil uil-cloud-check skills__icon"></i>
               <div>
-                <h1 class="skills__title">DevOps</h1>
+                <h3 class="skills__title">DevOps</h3>
                 <span class="skills__subtitle">More than 2 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Git &amp; GitHub</h3><span class="skills__number">95%</span></div><div class="skills__bar"><span class="skills__percentage skills__git_github"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Docker</h3><span class="skills__number">50%</span></div><div class="skills__bar"><span class="skills__percentage skills__docker"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Heroku</h3><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__heroku"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">PythonAnywhere</h3><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__pya"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Linode</h3><span class="skills__number">20%</span></div><div class="skills__bar"><span class="skills__percentage skills__linode"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Google Cloud</h3><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__google_cloud"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Git &amp; GitHub</h4><span class="skills__number">95%</span></div><div class="skills__bar"><span class="skills__percentage skills__git_github"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Docker</h4><span class="skills__number">50%</span></div><div class="skills__bar"><span class="skills__percentage skills__docker"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Heroku</h4><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__heroku"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">PythonAnywhere</h4><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__pya"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Linode</h4><span class="skills__number">20%</span></div><div class="skills__bar"><span class="skills__percentage skills__linode"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Google Cloud</h4><span class="skills__number">75%</span></div><div class="skills__bar"><span class="skills__percentage skills__google_cloud"></span></div></div>
             </div>
           </div>
         </div>
@@ -329,17 +357,17 @@
             <div class="skills__header">
               <i class="uil uil-clipboard-notes skills__icon"></i>
               <div>
-                <h1 class="skills__title">Documentation</h1>
+                <h3 class="skills__title">Documentation</h3>
                 <span class="skills__subtitle">More than 2 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Markdown</h3><span class="skills__number">100%</span></div><div class="skills__bar"><span class="skills__percentage skills__markdown"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">LaTeX</h3><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__latex"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">TeXmacs</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__texmacs"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Excalidraw</h3><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__excalidraw"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Draw.io</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__drawio"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Markdown</h4><span class="skills__number">100%</span></div><div class="skills__bar"><span class="skills__percentage skills__markdown"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">LaTeX</h4><span class="skills__number">90%</span></div><div class="skills__bar"><span class="skills__percentage skills__latex"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">TeXmacs</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__texmacs"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Excalidraw</h4><span class="skills__number">85%</span></div><div class="skills__bar"><span class="skills__percentage skills__excalidraw"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Draw.io</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__drawio"></span></div></div>
             </div>
           </div>
         </div>
@@ -350,16 +378,16 @@
             <div class="skills__header">
               <i class="uil uil-youtube skills__icon"></i>
               <div>
-                <h1 class="skills__title">Teaching</h1>
+                <h3 class="skills__title">Teaching</h3>
                 <span class="skills__subtitle">More than 2 years</span>
               </div>
               <i class="uil uil-angle-down skills__arrow"></i>
             </div>
             <div class="skills__list grid">
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Audacity</h3><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__audacity"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">OBS Studio</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__obs_studio"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">FFmpeg</h3><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__ffmpeg"></span></div></div>
-              <div class="skills__data"><div class="skills__titles"><h3 class="skills__name">Kdenlive</h3><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__kdenlive"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Audacity</h4><span class="skills__number">60%</span></div><div class="skills__bar"><span class="skills__percentage skills__audacity"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">OBS Studio</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__obs_studio"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">FFmpeg</h4><span class="skills__number">70%</span></div><div class="skills__bar"><span class="skills__percentage skills__ffmpeg"></span></div></div>
+              <div class="skills__data"><div class="skills__titles"><h4 class="skills__name">Kdenlive</h4><span class="skills__number">80%</span></div><div class="skills__bar"><span class="skills__percentage skills__kdenlive"></span></div></div>
             </div>
           </div>
         </div>
@@ -467,13 +495,15 @@
           <i class="uil uil-bug services__icon"></i>
           <h3 class="services__title">IT Security Consultant</h3>
           <p class="services__description">Security reviews for applications, firmware, and hardware with a practical focus on reducing real-world attack surface.</p>
-          <span class="button button--flex button--small button--link services__button">
+          <button type="button" class="button button--flex button--small button--link services__button">
             Learn more <i class="uil uil-arrow-right button__icon"></i>
-          </span>
+          </button>
           <div class="services__modal">
             <div class="services__modal-content">
-              <h4 class="services__modal-title">IT Security Consultant</h4>
-              <i class="uil uil-times services__modal-close"></i>
+              <div class="services__modal-header">
+                <h4 class="services__modal-title">IT Security Consultant</h4>
+                <button type="button" class="services__modal-close" aria-label="Close service details"></button>
+              </div>
               <ul class="services__modal-services grid">
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Software and Application Security:</b> I offer consultancy for source code analysis and application vulnerability management, using static and dynamic code analysis techniques to prevent attacks such as SQL injection and XSS.</p></li>
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Security in Embedded Systems and Firmware:</b> I provide support in the protection of embedded systems and firmware, with secure boot solutions, encryption and defense against reverse engineering and hardware level attacks.</p></li>
@@ -489,13 +519,15 @@
           <i class="uil uil-processor services__icon"></i>
           <h3 class="services__title">Embedded Systems</h3>
           <p class="services__description">Custom firmware, system architecture, and protocol integration for embedded products that need to stay reliable in the field.</p>
-          <span class="button button--flex button--small button--link services__button">
+          <button type="button" class="button button--flex button--small button--link services__button">
             Learn more <i class="uil uil-arrow-right button__icon"></i>
-          </span>
+          </button>
           <div class="services__modal">
             <div class="services__modal-content">
-              <h4 class="services__modal-title">Embedded Systems</h4>
-              <i class="uil uil-times services__modal-close"></i>
+              <div class="services__modal-header">
+                <h4 class="services__modal-title">Embedded Systems</h4>
+                <button type="button" class="services__modal-close" aria-label="Close service details"></button>
+              </div>
               <ul class="services__modal-services grid">
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Design and Development:</b> I deal with the design and development of complex embedded systems, using platforms such as ESP32 and Arduino, and developing firmware in C/C++ for high performance applications.</p></li>
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Performance Optimization:</b> I offer solutions to optimize the efficiency of embedded systems, reducing energy consumption and improving processing speed through low-level programming techniques and advanced memory management.</p></li>
@@ -511,13 +543,15 @@
           <i class="uil uil-puzzle-piece services__icon"></i>
           <h3 class="services__title">Hardware Design</h3>
           <p class="services__description">Analog and digital hardware design from schematic definition to validation, with attention to manufacturability and performance.</p>
-          <span class="button button--flex button--small button--link services__button">
+          <button type="button" class="button button--flex button--small button--link services__button">
             Learn more <i class="uil uil-arrow-right button__icon"></i>
-          </span>
+          </button>
           <div class="services__modal">
             <div class="services__modal-content">
-              <h4 class="services__modal-title">Hardware Design</h4>
-              <i class="uil uil-times services__modal-close"></i>
+              <div class="services__modal-header">
+                <h4 class="services__modal-title">Hardware Design</h4>
+                <button type="button" class="services__modal-close" aria-label="Close service details"></button>
+              </div>
               <ul class="services__modal-services grid">
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Analog Hardware Design:</b> I offer consultancy in analog circuit design, using tools such as KiCAD to create schematics and PCBs optimized for analog applications such as amplifiers, filters and power supplies.</p></li>
                 <li class="services__modal-service"><i class="uil uil-check-circle services__modal-icon"></i><p><b>Digital Hardware Design:</b> I design advanced digital circuits using tools like Digital and SimulIDE to implement low-latency and high-speed systems effectively.</p></li>
@@ -536,8 +570,8 @@
       <span class="section__subtitle">Selected projects and technical case studies</span>
       <div class="portfolio__grid container grid">
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/computer-architecture-engineering.webp" alt="Computer Architecture Engineering project" class="portfolio__img">
+        <article class="portfolio__content" id="computer-architecture-engineering">
+          <img src="/imgs/portfolio/computer-architecture-engineering.webp" alt="Computer Architecture Engineering course project" class="portfolio__img" width="1792" height="1024" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">Computer Architecture</span>
@@ -556,15 +590,15 @@
           </div>
         </article>
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/spqr.webp" alt="S.P.Q.R. project" class="portfolio__img">
+        <article class="portfolio__content" id="spqr">
+          <img src="/imgs/portfolio/spqr.webp" alt="Project artwork for S.P.Q.R., a reliable UDP file transfer system" class="portfolio__img" width="1280" height="731" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">Networking</span>
               <span class="portfolio__year">Protocol design</span>
             </div>
             <h3 class="portfolio__title">S.P.Q.R.</h3>
-            <p class="portfolio__description">Selective Protocol for Quality and Reliability is a UDP-based file transfer system with Selective Repeat reliability. The project was tested with Wireshark and supported by Python scripts for analysis and performance reporting.</p>
+            <p class="portfolio__description">S.P.Q.R. is a C client and server for listing, uploading and downloading files over UDP. It implements Selective Repeat with a configurable send window, simulated packet loss and fixed or adaptive timeouts.</p>
             <ul class="portfolio__tags">
               <li>UDP</li>
               <li>Wireshark</li>
@@ -576,15 +610,15 @@
           </div>
         </article>
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/spectrum-analyzer.webp" alt="Spectrum Analyzer project" class="portfolio__img">
+        <article class="portfolio__content" id="esp32-spectrum-analyzer">
+          <img src="/imgs/portfolio/spectrum-analyzer.webp" alt="ESP32 spectrum analyzer wiring diagram showing the microphone, microcontroller and OLED display" class="portfolio__img" width="1755" height="935" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">Embedded UI</span>
               <span class="portfolio__year">ESP32 project</span>
             </div>
             <h3 class="portfolio__title">Spectrum Analyzer</h3>
-            <p class="portfolio__description">A real-time FFT spectrum analyzer built on ESP32, sampling audio through ADC and visualizing frequency data on an OLED display. The result is a compact embedded system with a strong focus on responsiveness and clarity.</p>
+            <p class="portfolio__description">An ESP32 DevKit V1 samples a KY-037 microphone, computes a radix-2 FFT in C++ and displays the frequency spectrum on a 128 × 64 OLED. The repository includes the PlatformIO project, wiring diagram and technical report.</p>
             <ul class="portfolio__tags">
               <li>ESP32</li>
               <li>FFT</li>
@@ -596,8 +630,8 @@
           </div>
         </article>
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/pwnable-kr.webp" alt="pwnable.kr CTF solutions" class="portfolio__img portfolio__img--pwnable">
+        <article class="portfolio__content" id="pwnable-kr">
+          <img src="/imgs/portfolio/pwnable-kr.webp" alt="pwnable.kr CTF logo" class="portfolio__img portfolio__img--pwnable" width="1402" height="194" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">Security Research</span>
@@ -616,8 +650,8 @@
           </div>
         </article>
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/nn-rpi-logic-gates.webp" alt="Neural Network Raspberry Pi Logic Gates project" class="portfolio__img">
+        <article class="portfolio__content" id="nn-rpi-logic-gates">
+          <img src="/imgs/portfolio/nn-rpi-logic-gates.webp" alt="Neural Network Raspberry Pi Logic Gates project artwork" class="portfolio__img" width="1755" height="1298" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">Machine Learning</span>
@@ -636,15 +670,15 @@
           </div>
         </article>
 
-        <article class="portfolio__content">
-          <img src="/imgs/portfolio/automated-parking.webp" alt="Automated Parking project" class="portfolio__img">
+        <article class="portfolio__content" id="automated-parking">
+          <img src="/imgs/portfolio/automated-parking.webp" alt="Automated Parking prototype project illustration" class="portfolio__img" width="1179" height="528" loading="lazy" decoding="async">
           <div class="portfolio__data">
             <div class="portfolio__meta">
               <span class="portfolio__badge">IoT Systems</span>
               <span class="portfolio__year">Final project</span>
             </div>
             <h3 class="portfolio__title">Automated Parking</h3>
-            <p class="portfolio__description">A mini parking system combining Arduino Mega and Raspberry Pi, where sensors track vehicle occupancy and Telegram delivers live updates. The project is documented as a polished final report rather than a raw repository dump.</p>
+            <p class="portfolio__description">A 2021 electronics diploma project that uses an Arduino Mega and Raspberry Pi to track parking occupancy with sensors and report it via Telegram. The original project report is available in Italian.</p>
             <ul class="portfolio__tags">
               <li>Arduino</li>
               <li>Raspberry Pi</li>
@@ -743,7 +777,7 @@
     <div class="footer__bg">
       <div class="footer__container container grid">
         <div class="footer__brand">
-          <h1 class="footer__title">Antonio</h1>
+          <h2 class="footer__title">Antonio</h2>
           <span class="footer__subtitle">Computer Engineer Student</span>
         </div>
         <nav class="footer__nav" aria-label="Footer navigation">

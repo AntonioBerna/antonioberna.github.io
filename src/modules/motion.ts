@@ -98,84 +98,13 @@ function createBatchReveal({
 }
 
 function initHeroMotion(): void {
-  const socialIcons = queryAll<HTMLElement>('.home__social-icon');
-  const heroImage = document.querySelector<HTMLElement>('.home__img');
-  const heroContent = queryAll<HTMLElement>(
-    '.home__title, .home__subtitle, .home__description, .home__data .button',
-  );
-  const scrollCue = document.querySelector<HTMLElement>('.home__scroll');
-
-  const timeline = gsap.timeline({
-    defaults: {
-      duration: 0.72,
-      ease: 'power3.out',
-    },
-  });
-
-  timeline
-    .from('.nav__logo', {
-      y: -18,
-      autoAlpha: 0,
-    })
-    .from(
-      '.nav__btns',
-      {
-        y: -14,
-        autoAlpha: 0,
-        duration: 0.48,
-      },
-      '-=0.42',
-    );
-
-  if (socialIcons.length) {
-    timeline.from(
-      socialIcons,
-      {
-        x: -18,
-        autoAlpha: 0,
-        duration: 0.45,
-        stagger: 0.08,
-      },
-      '-=0.12',
-    );
-  }
-
-  if (heroImage) {
-    timeline.from(
-      heroImage,
-      {
-        y: 28,
-        autoAlpha: 0,
-        scale: 0.94,
-        duration: 0.88,
-      },
-      '-=0.2',
-    );
-  }
-
-  if (heroContent.length) {
-    timeline.from(
-      heroContent,
-      {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.56,
-        stagger: 0.12,
-      },
-      '-=0.6',
-    );
-  }
-
-  if (scrollCue) {
-    timeline.from(
-      scrollCue,
-      {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.45,
-      },
-      '-=0.24',
-    );
+  const root = document.documentElement;
+  if (root.classList.contains('home-intro')) {
+    if (window.scrollY > 0) {
+      root.classList.remove('home-intro');
+    } else {
+      playHomeIntro(root);
+    }
   }
 
   gsap.to('.home__blob', {
@@ -185,6 +114,41 @@ function initHeroMotion(): void {
     yoyo: true,
     ease: 'sine.inOut',
   });
+}
+
+function playHomeIntro(root: HTMLElement): void {
+  const copy = '.home__title, .home__subtitle, .home__description, .home__data .button';
+  const targets = `.home__img, ${copy}, .home__social-icon, .home__scroll, .header`;
+  const listeners = new AbortController();
+  const timeline = gsap.timeline({
+    defaults: { ease: 'power3.out' },
+    onComplete: () => {
+      root.classList.remove('home-intro');
+      root.style.removeProperty('--home-intro-cover');
+      gsap.set(targets, { clearProps: 'opacity,visibility,transform' });
+      listeners.abort();
+    },
+  });
+
+  timeline
+    .fromTo(root, { '--home-intro-cover': 1 }, {
+      '--home-intro-cover': 0, duration: 0.62, ease: 'power1.inOut',
+    }, 0.12)
+    .fromTo('.home__img', { autoAlpha: 0, y: 28, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.92 }, 0.26)
+    .fromTo(copy, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.12 }, 0.56)
+    .fromTo('.home__social-icon', { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: 0.38, stagger: 0.06 }, 0.9)
+    .fromTo('.home__scroll', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.38 }, 1.07)
+    .fromTo('.header', { autoAlpha: 0, y: window.matchMedia('(min-width: 768px)').matches ? -12 : 12 }, {
+      autoAlpha: 1, y: 0, duration: 0.48,
+    }, 1.52);
+
+  const finish = (): void => { timeline.progress(1); };
+  const options = { signal: listeners.signal };
+  window.addEventListener('scroll', finish, { ...options, passive: true });
+  window.addEventListener('keydown', finish, options);
+  window.addEventListener('hashchange', finish, options);
+  window.addEventListener('pagehide', finish, options);
+  window.matchMedia(REDUCED_MOTION_QUERY).addEventListener('change', finish, options);
 }
 
 function initSectionMotion(): void {
@@ -486,12 +450,12 @@ function initServicesModalMotion(): void {
         gsap.fromTo(
           modalContent,
           {
-            autoAlpha: 0,
+            opacity: 0,
             y: 20,
             scale: 0.96,
           },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             scale: 1,
             duration: 0.34,
@@ -506,6 +470,7 @@ function initServicesModalMotion(): void {
 
 export function initMotion(): void {
   if (prefersReducedMotion()) {
+    document.documentElement.classList.remove('home-intro');
     return;
   }
 
